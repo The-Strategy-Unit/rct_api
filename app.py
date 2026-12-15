@@ -1,4 +1,5 @@
 import base64
+import json
 import os
 import smtplib
 import ssl
@@ -94,7 +95,7 @@ def send_emails():
     """
     data = request.get_json()
     if data["key"] == os.environ.get("API_KEY"):
-        df = pd.read_json(data["data"], orient="records")
+        df = pd.DataFrame(json.loads(data["data"]))
         mailbox = os.environ.get("MAILBOX")
         if not mailbox:
             raise RuntimeError("MAILBOX is not configured.")

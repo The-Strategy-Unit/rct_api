@@ -17,3 +17,11 @@ audience/GUID of the OAuth integration configured in Posit Connect. The API
 must run as content in Posit Connect so the Posit SDK can obtain credentials
 for that integration. Configure the integration and its Microsoft 365 SMTP
 permissions in Connect and Exchange Online; no mailbox password is used.
+
+## To deploy
+
+Run from the root of the folder, assumes you have authenticated with posit connect CLI
+
+```bash
+posit connect deploy api -n SERVERNAME --app-id APPID .
+```
